@@ -29,7 +29,12 @@ Frame_net_ptr create_frame_net() {
         Xml_element_ptr frameElements = lexicalUnits->next_sibling;
         Xml_element_ptr frameElement = frameElements->first_child;
         while (frameElement != NULL) {
-            add_frame_element(currentFrame, frameElement->pcData);
+            char* definition = get_attribute_value(frameElement, "definition");
+            if (definition != NULL) {
+                add_frame_element(currentFrame, frameElement->pcData, definition);
+            } else {
+                add_frame_element(currentFrame, frameElement->pcData, "");
+            }
             frameElement = frameElement->next_sibling;
         }
         array_list_add(result->frames, currentFrame);
